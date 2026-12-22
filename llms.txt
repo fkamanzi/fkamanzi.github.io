@@ -19,6 +19,7 @@
 
 ## Learn
 - [The Evidence-Locked Telecom RCA Field Guide](https://leanpub.com/telecom-rca-field-guide): the book on Leanpub; join the list for its release
+- [SAANO Season 2 teaser on YouTube](https://www.youtube.com/watch?v=2EOKXFVzFeQ): the SAANO AI NETWORKS channel's network-operations drama series
 
 ## Prices
 - Incident root cause, 3 working days: RWF 1,500,000 (USD 1,000 outside Rwanda)
