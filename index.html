@@ -201,7 +201,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-<script type="application/ld+json">{
+<script type="application/ld+json">
+{
  "@context": "https://schema.org",
  "@graph": [
   {
@@ -332,8 +333,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
    },
    "image": "https://fkamanzi.github.io/telco-portfolio/saano-logo.png",
    "sameAs": [
-    "https://www.linkedin.com/company/saano-ai-networks/"
-   ]
+    "https://www.linkedin.com/company/saano-ai-networks/",
+    "https://github.com/fkamanzi"
+   ],
+   "brand": {
+    "@type": "Brand",
+    "name": "Isaano",
+    "description": "Evidence-locked telecom root-cause engine"
+   }
   },
   {
    "@type": "Person",
@@ -412,9 +419,24 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
    },
    "primaryImageOfPage": "https://fkamanzi.github.io/telco-portfolio/preview-oct2026.jpg",
    "dateModified": "2026-11-23"
+  },
+  {
+   "@type": "Book",
+   "@id": "https://leanpub.com/telecom-rca-field-guide#book",
+   "name": "The Evidence-Locked Telecom RCA Field Guide",
+   "url": "https://leanpub.com/telecom-rca-field-guide",
+   "author": {
+    "@id": "https://fkamanzi.github.io/telco-portfolio/#frutos"
+   },
+   "publisher": {
+    "@id": "https://fkamanzi.github.io/telco-portfolio/#saano"
+   },
+   "bookFormat": "https://schema.org/EBook",
+   "inLanguage": "en"
   }
  ]
-}</script>
+}
+</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -454,8 +476,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
 <section id="saano">
   <p class="kicker">About SAANO</p>
   <h2>SAANO AI Networks, the company behind Isaano</h2>
-  <p class="intro"><b>SAANO AI Networks</b> (SAANO AI NETWORKS LTD, registered in Kigali, Rwanda on 4 November 2026) finds the root cause of telecom network faults end to end: device and SIM, radio, transport, core, IMS and VoLTE, signalling, interconnect and site energy. It builds <b>Isaano</b>, an evidence-locked root-cause engine, and the browser tools on this site. Frutos Kamanzi founded SAANO and leads it, after 18+ years in Rwanda's mobile networks at MTN, Tigo, Ericsson, Airtel and ZTE.</p>
-  <p class="intro">Read the <a href="answers/">field answers</a> on VoLTE setup failures, EPS fallback, 5G registration rejects, the 3G switch-off and RCA evidence, or see the <a href="5g/">5G hands-on training</a>. Follow <a href="https://www.linkedin.com/company/saano-ai-networks/" rel="me">SAANO AI Networks on LinkedIn</a>.</p>
+  <p class="intro"><b>SAANO AI Networks</b> (SAANO AI NETWORKS LTD, registered in Kigali, Rwanda on 4 November 2026) finds the root cause of telecom network faults end to end: device and SIM, radio, transport, core, IMS and VoLTE, signalling, interconnect and site energy. It builds <b>Isaano</b>, an evidence-locked root-cause engine, and the browser tools on this site. Frutos Kamanzi founded SAANO and leads it, after 18+ years in Rwanda's mobile networks at MTN, Tigo and Airtel, on Ericsson, ZTE, Nokia and Huawei equipment.</p>
+  <p class="intro">Read the <a href="answers/">field answers</a> on VoLTE setup failures, EPS fallback, 5G registration rejects, the 3G switch-off and RCA evidence, or see the <a href="5g/">5G hands-on training</a>. The book <a href="https://leanpub.com/telecom-rca-field-guide" rel="me">The Evidence-Locked Telecom RCA Field Guide</a> is on Leanpub, with a list to join for its release. Follow <a href="https://www.linkedin.com/company/saano-ai-networks/" rel="me">SAANO AI Networks on LinkedIn</a>.</p>
 </section>
 
 <section id="now">

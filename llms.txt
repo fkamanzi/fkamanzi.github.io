@@ -1,6 +1,6 @@
 # SAANO AI Networks
 
-> SAANO AI Networks (SAANO AI NETWORKS LTD, Kigali, Rwanda; registered 4 November 2026) finds the root cause of telecom network faults end to end: device and SIM, radio, transport, core, IMS and VoLTE, signalling, interconnect and site energy. It builds Isaano, an evidence-locked root-cause engine, and 30+ browser tools. Founder: Frutos Kamanzi, 18+ years in Rwanda's mobile networks (MTN, Tigo, Ericsson, Airtel, ZTE).
+> SAANO AI Networks (SAANO AI NETWORKS LTD, Kigali, Rwanda; registered 4 November 2026) finds the root cause of telecom network faults end to end: device and SIM, radio, transport, core, IMS and VoLTE, signalling, interconnect and site energy. It builds Isaano, an evidence-locked root-cause engine, and 30+ browser tools. Founder: Frutos Kamanzi, 18+ years in Rwanda's mobile networks (operators MTN, Tigo and Airtel; vendors Ericsson, ZTE, Nokia and Huawei).
 
 ## Field answers
 - [VoLTE call setup failure: how to find the root cause end to end](https://fkamanzi.github.io/telco-portfolio/answers/volte-call-setup-failure-root-cause/): Follow the call along its path and find the first boundary where a request is refused or times out.
@@ -16,6 +16,9 @@
 - [3G Device Census](https://fkamanzi.github.io/telco-portfolio/tools/device-census/): devices that stop working at the switch-off
 - [SIM-Box Finder](https://fkamanzi.github.io/telco-portfolio/tools/sim-box-finder/): bypassed routes and SIM-box lines to bar
 - [Site Energy Baseline](https://fkamanzi.github.io/telco-portfolio/tools/site-energy/): measured energy and emissions baseline per site
+
+## Learn
+- [The Evidence-Locked Telecom RCA Field Guide](https://leanpub.com/telecom-rca-field-guide): the book on Leanpub; join the list for its release
 
 ## Company
 - [Home](https://fkamanzi.github.io/telco-portfolio/): services, proof and career
