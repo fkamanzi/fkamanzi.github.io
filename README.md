@@ -53,6 +53,6 @@ Each tool reads one export on your own machine and returns the finding and the m
 
 Send one trace, alarm export or KPI file to **[saanoainetworks@gmail.com](mailto:saanoainetworks@gmail.com?subject=Root%20cause%20request)**. You get the scope and a fixed price before any work starts.
 
-⭐ **Star this repo** to be notified when a new tool lands.
+If a tool helped you, a star on this repo helps other engineers find it.
 
 <sub>Prepared by Frutos Kamanzi - Founder SAANO AI NETWORKS · [LinkedIn](https://www.linkedin.com/in/frutos-kamanzi)</sub>
