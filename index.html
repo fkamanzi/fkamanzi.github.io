@@ -62,6 +62,9 @@ a{color:inherit}
 .nav::-webkit-scrollbar{display:none}
 .nav a{font-family:var(--mono); font-size:12px; color:var(--dim); text-decoration:none; padding:6px 9px; border-radius:8px; white-space:nowrap}
 .nav a:hover{color:var(--ink); background:var(--panel)}
+.star{flex:none; display:inline-flex; align-items:center; gap:6px; margin-left:auto; border:1.5px solid var(--amber); color:var(--amber); font-size:12.5px; font-weight:600; padding:5px 10px; border-radius:8px; text-decoration:none; white-space:nowrap}
+.star:hover{background:var(--amber); color:var(--on)}
+@media (max-width:620px){.star span{display:none} .star{padding:7px 9px}}
 .theme{flex:none; border:1.5px solid var(--line); background:transparent; color:var(--dim); font:inherit; font-size:12.5px; padding:5px 9px; cursor:pointer; border-radius:8px}
 
 /* hero */
@@ -511,6 +514,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
   <nav class="nav" aria-label="Sections">
     <a href="#now">Building now</a><a href="#ai">AI skills</a><a href="#for">For you</a><a href="#proof">Proof</a><a href="#career">Career</a><a href="answers/">Answers</a><a href="#work">Work with me</a>
   </nav>
+  <a class="star" href="https://github.com/fkamanzi/telco-portfolio" target="_blank" rel="noopener" aria-label="Star the SAANO tools on GitHub, opens in a new tab"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 .75l2.16 4.38 4.84.7-3.5 3.41.83 4.82L8 11.78l-4.33 2.28.83-4.82L1 5.83l4.84-.7z"/></svg><span>Star on GitHub</span></a>
   <button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button>
 </div></header>
 
