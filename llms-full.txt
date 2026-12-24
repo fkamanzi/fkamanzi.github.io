@@ -6,6 +6,7 @@
 - [VoLTE call setup failure: how to find the root cause end to end](https://saano-io.pages.dev/answers/volte-call-setup-failure-root-cause/): Follow the call along its path and find the first boundary where a request is refused or times out.
 - [EPS fallback failures in 5G SA: where to look first](https://saano-io.pages.dev/answers/eps-fallback-failure-5g-sa/): EPS fallback moves a 5G SA phone to LTE when an IMS voice call starts (3GPP TS 23.502, clause 4.13.6.1).
 - [5G registration rejected: how to read the 5GMM cause and what to check first](https://saano-io.pages.dev/answers/5g-registration-reject-5gmm-cause/): The 5GMM cause in the REGISTRATION REJECT message (3GPP TS 24.501) tells you who refused the UE and why.
+- [Keeping your number when you change network in Rwanda: what moves and what stays](https://saano-io.pages.dev/answers/rwanda-number-portability/): From January 2027 you can change mobile network in Rwanda and keep your number. The first three digits will no longer tell you for certain which network a number is on. The existing Mobile Money wallet is not affected. Porting is done in person at the new network with an ID, never by phone or online.
 - [Rwanda's 3G switch-off on 30 June 2027: a readiness checklist for operators and businesses](https://saano-io.pages.dev/answers/rwanda-3g-switch-off-readiness/): MINICT has set the nationwide 3G switch-off for 30 June 2027, with 2G to follow later; the government is working toward December 2028 for 2G.
 - [What evidence a telecom root cause analysis needs, and why each item matters](https://saano-io.pages.dev/answers/telecom-rca-evidence-checklist/): A root cause can only be proven from evidence that covers the incident window and a normal baseline.
 
@@ -140,6 +141,78 @@ TS 38.413 defines the cause value "IMS voice EPS fallback or RAT fallback trigge
 - GSMA NG.114 — IMS profile for voice, video and messaging over 5GS  
 Frutos Kamanzi, founder of SAANO AI Networks (Kigali). 18+ years in Rwanda's mobile networks at MTN, Tigo and Airtel, mainly on Ericsson and ZTE equipment, with Nokia in managed services and adjacent Huawei exposure; contributor to the Open5GS 5G core and reporter of an Osmocom SIGTRAN defect (#7048). Updated 23 November 2026. 
 Send the evidence above to SAANO. You get a written root cause with the first deviation on a UTC timeline, the fix with its rollback, and the checks that prove it held, in 3 working days. Send it on WhatsAppEmail the files
+
+---
+
+Source: https://saano-io.pages.dev/answers/rwanda-number-portability/
+
+SAANO AI Networks › Field answers › Rwanda number portability
+
+# Keeping your number when you change network in Rwanda: what moves and what stays
+
+By Frutos Kamanzi · SAANO AI Networks · Updated 24 December 2026
+
+Short answer
+From January 2027 you can change mobile network in Rwanda and keep your number. The first three digits will no longer tell you for certain which network a number is on. The existing Mobile Money wallet is not affected. Porting is done in person at the new network with an ID, never by phone or online.
+
+## Icyo bivuze mu magambo make (Kinyarwanda)
+
+Guhera muri Mutarama 2027, umuntu azaba ashobora guhindura umuyoboro akagumana nimero ye. Kubera iyo mpamvu, 078 cyangwa 073 ntibizaba bikikubwira neza umuyoboro umuntu ariho. Konti ya Mobile Money yari usanganywe ntihinduka. Guhindura umuyoboro bikorwa ari wowe ubwawe ugiye aho umuyoboro mushya utangira serivisi, witwaje indangamuntu; ntibikorerwa kuri telefone cyangwa kuri interineti.
+
+## What changes and what stays
+
+| Item | After the number moves |
+| --- | --- |
+| Phone number | Stays the same, first three digits included |
+| SIM card | New one from the new network. RURA says porting is free; the SIM may carry the usual price |
+| Mobile Money wallet | The existing wallet is not affected. RURA says to visit an MTN MoMo or Airtel Money centre to activate service straight away, and that *182# does not work for ported customers |
+| Voicemail and other extra services | Lost; set them up again on the new network |
+| Call prices | Follow the new network. A call to your old network may now cost more |
+| Moving again | Not for 90 days, except a return within 7 days if promised quality is not met |
+
+## How a number is moved
+
+- Go in person to an authorised service point of the new network, with your national ID (a TIN certificate for a company).
+
+- Fill in and sign the porting form.
+
+- Send PORT by SMS to 4444. After that it cannot be cancelled.
+
+- Put in the new SIM when the message tells you to. RURA expects an interruption of about 30 seconds.
+
+Porting is not available by phone or online. A caller who offers to move your number for you, or who asks for a PIN or a code to do it, is not following this process.
+
+## What it changes for a business
+
+Many systems still read the first three digits of a number to decide where a text message, a call or a payment should go. For a number that has moved, that guess is wrong. The regulation requires networks to look up the current network before each call. A business that sends SMS, sells airtime or pays out to phones should check three places:
+
+- Routing. Any rule that maps 078 or 079 to one network and 072 or 073 to the other.
+
+- Payouts. Any form that picks the wallet from the number instead of asking the customer.
+
+- Reports. Any split of customers by network that is based on the digits.
+
+## Sources
+
+- RURA, Rwanda MNP Frequently Asked Questions
+- RURA Regulation No 019/R/ICT/RURA/2024 governing mobile number portability
+- Start date: RURA says January 2027. Umunota reports 27 January 2027. All checked 24 December 2026.
+
+## Questions people ask
+
+### When does number portability start in Rwanda?
+
+In January 2027, according to RURA. The news site Umunota reports 27 January 2027.
+
+### Will I know which network I am calling?
+
+Not from the digits alone. The regulation lets operators offer a way to check before the call, at their discretion, and does not require it.
+
+### How much does it cost?
+
+Porting is free. The new network may charge its usual price for the SIM.
+
+Frutos Kamanzi, founder of SAANO AI Networks (Kigali). 18+ years in Rwanda's mobile networks at MTN, Tigo and Airtel, mainly on Ericsson and ZTE equipment, with Nokia in managed services and adjacent Huawei exposure; contributor to the Open5GS 5G core and reporter of an Osmocom SIGTRAN defect (#7048). Updated 24 December 2026.
 
 ---
 
