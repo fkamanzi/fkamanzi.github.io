@@ -61,7 +61,7 @@ The 5GMM cause in the REGISTRATION REJECT message (3GPP TS 24.501) tells you who
 | #31 | Redirection to EPC required | Operator policy sending the UE to EPC, for example for CIoT optimisations 
 | #62 | No network slices available | Requested NSSAI against the subscribed S-NSSAIs and the slices allowed in that area 
 | #72 | Non-3GPP access to 5GCN not allowed | The subscription for non-3GPP access  
-The full list of values is in TS 24.501 (the 5GMM cause information element, clause 9.11.3.2, and Annex A). Mobility restrictions — RAT restriction, forbidden area, service area restrictions, core network type restriction and closed access groups — are defined in TS 23.501, clause 5.3.4.1. 
+The full list of values is in TS 24.501 (the 5GMM cause information element, clause 9.11.3.2, and Annex A). Mobility restrictions (RAT restriction, forbidden area, service area restrictions, core network type restriction and closed access groups) are defined in TS 23.501, clause 5.3.4.1. 
 
 ## Read the cause with the request  
 - Capture the REGISTRATION REQUEST and REJECT pair for one failing UE: the 5GS registration type, the requested NSSAI and, if present, the rejected NSSAI with its cause per S-NSSAI. Mask the UE identity before sharing. 
@@ -72,7 +72,7 @@ The full list of values is in TS 24.501 (the 5GMM cause information element, cla
 - Count rejects by cause, per tracking area and per AMF, against a baseline week. A jump in one cause on one AMF points at that AMF's configuration or load; the same jump on every AMF points at shared data such as the UDM or the NSSF.  
 
 ## Retest with a clean UE 
-After causes such as #12, #13 or #15 — and #62 when the slices were rejected for the registration area — the UE can store the tracking area as forbidden (TS 24.501, clause 5.3.13). That UE may stop trying in the area even after you fix the network, so retest with a UE that has not been rejected there. 
+After causes such as #12, #13 or #15 (and #62 when the slices were rejected for the registration area) the UE can store the tracking area as forbidden (TS 24.501, clause 5.3.13). That UE may stop trying in the area even after you fix the network, so retest with a UE that has not been rejected there. 
 Try it on your own export: Signalling Cause Decoder decodes and ranks 5GMM causes from your traces, with the first place to look. Samples run free in your browser; nothing is uploaded. 
 
 ## Questions engineers ask 
@@ -84,9 +84,9 @@ No network slices available: none of the S-NSSAIs the UE requested, and none of 
 After some rejects the UE stores the tracking area in its lists of forbidden tracking areas (TS 24.501 clause 5.3.13) and may not try there again for a while. Retest with a UE that has not been rejected in that area. 
 
 ## Standards and sources 
-- 3GPP TS 24.501 — 5GS NAS: 5GMM cause (clause 9.11.3.2), Annex A, forbidden tracking areas (clause 5.3.13)
-- 3GPP TS 23.501 — mobility restrictions (clause 5.3.4.1), network slicing (clause 5.15)
-- 3GPP TS 23.502 — registration procedures  
+- 3GPP TS 24.501: 5GS NAS: 5GMM cause (clause 9.11.3.2), Annex A, forbidden tracking areas (clause 5.3.13)
+- 3GPP TS 23.501: mobility restrictions (clause 5.3.4.1), network slicing (clause 5.15)
+- 3GPP TS 23.502: registration procedures  
 Frutos Kamanzi, founder of SAANO AI Networks (Kigali). 18+ years in Rwanda's mobile networks at MTN, Tigo and Airtel, mainly on Ericsson and ZTE equipment, with Nokia in managed services and adjacent Huawei exposure; contributor to the Open5GS 5G core and reporter of an Osmocom SIGTRAN defect (#7048). Updated 23 November 2026. 
 Send the evidence above to SAANO. You get a written root cause with the first deviation on a UTC timeline, the fix with its rollback, and the checks that prove it held, in 3 working days. Send it on WhatsAppEmail the files
 
@@ -103,16 +103,16 @@ EPS fallback moves a 5G SA phone to LTE when an IMS voice call starts (3GPP TS 2
 ## How EPS fallback works 
 At registration the AMF tells the UE whether IMS voice over PS session is supported (TS 23.501, clause 5.16.3.10), and the UE registers in the IMS over NR. When a voice call starts, NG-RAN may trigger EPS fallback. It takes into account the UE capabilities, the AMF's indication that Redirection for EPS fallback for voice is possible, and its own configuration, such as whether N26 is available (TS 23.502, clause 4.13.6.1). NG-RAN refuses the request to set up the voice QoS flow with an indication that mobility due to fallback for IMS voice is ongoing; in NGAP the cause is IMS voice EPS fallback or RAT fallback triggered (TS 38.413). The IMS signalling for the call then continues on LTE (TS 23.228). 
 
-## Step 1 — Did the trigger fire? 
+## Step 1: Did the trigger fire? 
 For a failing call, look in the NGAP trace for the voice QoS flow request and NG-RAN's answer, then for a handover or a release with redirection. If nothing follows, check the AMF's redirection indication, the UE's E-UTRA capability and the NG-RAN fallback configuration. 
 
-## Step 2 — Did the move to LTE complete? 
+## Step 2: Did the move to LTE complete? 
 With N26, the move is a 5GS-to-EPS handover: the AMF sends a Forward Relocation Request to the target MME over N26 (TS 23.502, clause 4.11.1.2.1; GTPv2-C in TS 29.274). Failures show as handover preparation failures or timeouts. Without N26, the UE is redirected to an LTE frequency and registers in EPS again (TS 23.502, clause 4.11.2.2). Check the redirection frequencies and that a suitable LTE cell is there. 
 
-## Step 3 — Did LTE accept the UE and set up voice? 
+## Step 3: Did LTE accept the UE and set up voice? 
 Check the MME's tracking area update or attach result, the IMS connection on the LTE side and the dedicated bearer for voice (QCI 1) set up through the policy function. TS 23.502 expects E-UTRAN not to hand the UE back to 5GS for at least the duration of the voice call. 
 
-## Step 4 — Did the IMS call continue? 
+## Step 4: Did the IMS call continue? 
 Follow the SIP timeline from the P-CSCF across the move: INVITE, 183 or 180, 200. A long gap shows up as call-setup delay; a failure shows as a SIP error after the move. Compare call-setup time for fallback calls with native VoLTE calls in the same area and window. 
 
 ## What to collect  
@@ -132,13 +132,13 @@ No. With N26 the AMF and MME transfer the UE context in a handover (TS 23.502 cl
 TS 38.413 defines the cause value "IMS voice EPS fallback or RAT fallback triggered", which NG-RAN uses when it refuses the voice QoS flow because fallback is under way. 
 
 ## Standards and sources 
-- 3GPP TS 23.502 — clause 4.13.6.1 (EPS fallback for IMS voice), clause 4.11.1 (N26-based interworking), clause 4.11.2.2 (5GS to EPS without N26)
-- 3GPP TS 23.501 — clause 5.16.3.10 (IMS voice via EPS fallback or RAT fallback), clause 5.17.2 (interworking with EPC)
-- 3GPP TS 38.413 — NGAP
-- 3GPP TS 29.274 — GTPv2-C, including N26
-- 3GPP TS 24.501 — 5GS NAS
-- 3GPP TS 23.228 — IMS, stage 2
-- GSMA NG.114 — IMS profile for voice, video and messaging over 5GS  
+- 3GPP TS 23.502: clause 4.13.6.1 (EPS fallback for IMS voice), clause 4.11.1 (N26-based interworking), clause 4.11.2.2 (5GS to EPS without N26)
+- 3GPP TS 23.501: clause 5.16.3.10 (IMS voice via EPS fallback or RAT fallback), clause 5.17.2 (interworking with EPC)
+- 3GPP TS 38.413: NGAP
+- 3GPP TS 29.274: GTPv2-C, including N26
+- 3GPP TS 24.501: 5GS NAS
+- 3GPP TS 23.228: IMS, stage 2
+- GSMA NG.114: IMS profile for voice, video and messaging over 5GS  
 Frutos Kamanzi, founder of SAANO AI Networks (Kigali). 18+ years in Rwanda's mobile networks at MTN, Tigo and Airtel, mainly on Ericsson and ZTE equipment, with Nokia in managed services and adjacent Huawei exposure; contributor to the Open5GS 5G core and reporter of an Osmocom SIGTRAN defect (#7048). Updated 23 November 2026. 
 Send the evidence above to SAANO. You get a written root cause with the first deviation on a UTC timeline, the fix with its rollback, and the checks that prove it held, in 3 working days. Send it on WhatsAppEmail the files
 
@@ -243,7 +243,7 @@ Source: MINICT, Rwanda to switch off 3G networks on 30 June 2027 (checked 23 Nov
 
 ## Checklist for businesses and institutions  
 - List equipment and services that rely on 2G or 3G: USSD services, payment terminals, meters, trackers, alarms. 
-- Assign a transition manager and a budget, test the replacements, and confirm services keep working before 30 June 2027 — the steps MINICT asks for. 
+- Assign a transition manager and a budget, test the replacements, and confirm services keep working before 30 June 2027. MINICT asks for these steps. 
 - Ask each supplier which devices carry 3G-only radio modules and what replaces them. 
 - For phones, MINICT advises checking 4G support: MTN users can dial *456*1# and Airtel users *255*5*4#.  
 Try it on your own export: 3G Switch-off Readiness counts VoLTE readiness and 3G-only devices by area against the switch-off date. Also: 3G Device Census lists the devices that stop working at the switch-off and a replacement plan. Samples run free in your browser; nothing is uploaded. 
@@ -257,10 +257,10 @@ On 30 June 2027, nationwide, according to MINICT. 2G follows later; the governme
 MINICT advises checking whether your phone and SIM support 4G. MTN users can dial *456*1# and Airtel users *255*5*4#, and should follow their operator's advice on replacing a phone or SIM. 
 
 ## Standards and sources 
-- MINICT — Rwanda to switch off 3G networks on 30 June 2027
-- GSMA IR.92 — IMS Profile for Voice and SMS (VoLTE)
-- 3GPP TS 23.272 — CS fallback in EPS
-- 3GPP TS 23.216 — Single Radio Voice Call Continuity (SRVCC)  
+- MINICT: Rwanda to switch off 3G networks on 30 June 2027
+- GSMA IR.92: IMS Profile for Voice and SMS (VoLTE)
+- 3GPP TS 23.272: CS fallback in EPS
+- 3GPP TS 23.216: Single Radio Voice Call Continuity (SRVCC)  
 Frutos Kamanzi, founder of SAANO AI Networks (Kigali). 18+ years in Rwanda's mobile networks at MTN, Tigo and Airtel, mainly on Ericsson and ZTE equipment, with Nokia in managed services and adjacent Huawei exposure; contributor to the Open5GS 5G core and reporter of an Osmocom SIGTRAN defect (#7048). Updated 23 November 2026. 
 Send the evidence above to SAANO. You get a written root cause with the first deviation on a UTC timeline, the fix with its rollback, and the checks that prove it held, in 3 working days. Send it on WhatsAppEmail the files
 
@@ -296,7 +296,7 @@ Every KPI in a root cause report should name its counters and its formula source
 Mask IMSI or SUPI, MSISDN, IMEI and IP addresses in every file you share. Raw evidence can stay with the operator; a root cause does not need real identities. 
 
 ## When evidence is missing 
-Missing evidence is requested by name — which file, from which node, for which window — instead of being guessed. A short, exact request is faster than a long report built on assumptions. 
+Missing evidence is requested by name: which file, from which node, for which window. A short, exact request is faster than a long report built on assumptions. 
 Try it on your own export: Signalling Cause Decoder turns the cause values in your traces into a ranked list with the first place to look. Samples run free in your browser; nothing is uploaded. 
 
 ## Questions engineers ask 
@@ -308,9 +308,9 @@ Without a normal period to compare against, you cannot show how large the deviat
 Sources often log in different time zones and drift apart. Converting all of them to UTC, with offsets and clock skew noted, is the only way to decide which event came first. 
 
 ## Standards and sources 
-- 3GPP TS 32.410 — KPIs for UMTS and GSM
-- 3GPP TS 32.450 — KPIs for E-UTRAN: definitions
-- 3GPP TS 28.554 — 5G end-to-end KPIs  
+- 3GPP TS 32.410: KPIs for UMTS and GSM
+- 3GPP TS 32.450: KPIs for E-UTRAN: definitions
+- 3GPP TS 28.554: 5G end-to-end KPIs  
 Frutos Kamanzi, founder of SAANO AI Networks (Kigali). 18+ years in Rwanda's mobile networks at MTN, Tigo and Airtel, mainly on Ericsson and ZTE equipment, with Nokia in managed services and adjacent Huawei exposure; contributor to the Open5GS 5G core and reporter of an Osmocom SIGTRAN defect (#7048). Updated 23 November 2026. 
 Send the evidence above to SAANO. You get a written root cause with the first deviation on a UTC timeline, the fix with its rollback, and the checks that prove it held, in 3 working days. Send it on WhatsAppEmail the files
 
@@ -325,7 +325,7 @@ By Frutos Kamanzi · SAANO AI Networks · Updated 23 November 2026 Short answer
 Follow the call along its path and find the first boundary where a request is refused or times out. A VoLTE call crosses the phone and SIM, the eNodeB, the MME, the SGW and PGW, the PCRF and the IMS core (P-CSCF, S-CSCF, TAS). The first failure in time, nearest the caller, marks the faulty segment. Everything after it is a symptom. 
 
 ## 1. Pin the window and the scope 
-Write the first-seen time in UTC with the offset of every source, then list what is affected: cells, device models, subscriber groups (masked), and call types — originating or terminating, on-net or off-net, VoLTE to VoLTE or VoLTE to circuit-switched. Pull the same window one week earlier as the baseline. A 15-minute counter interval cannot order events inside itself, so use traces, not counters, to decide what failed first. 
+Write the first-seen time in UTC with the offset of every source, then list what is affected: cells, device models, subscriber groups (masked), and call types (originating or terminating, on-net or off-net, VoLTE to VoLTE or VoLTE to circuit-switched). Pull the same window one week earlier as the baseline. A 15-minute counter interval cannot order events inside itself, so use traces, not counters, to decide what failed first. 
 
 ## 2. Rule out what changed 
 Read the change record and the active and cleared alarms for the window before anything else. A fault that starts at a software load, a parameter change or field work is tested against that change first. 
@@ -366,13 +366,13 @@ When failures rise across many cells in the same window, a shared resource such 
 
 ## Standards and sources 
 - GSMA IR.92, IMS Profile for Voice and SMS
-- 3GPP TS 23.228 — IP Multimedia Subsystem, stage 2
-- 3GPP TS 24.229 — SIP and SDP for the IMS, stage 3
-- 3GPP TS 23.401 — EPC procedures, including dedicated bearer activation
-- 3GPP TS 23.203 — Policy and charging control, QCI characteristics
+- 3GPP TS 23.228: IP Multimedia Subsystem, stage 2
+- 3GPP TS 24.229: SIP and SDP for the IMS, stage 3
+- 3GPP TS 23.401: EPC procedures, including dedicated bearer activation
+- 3GPP TS 23.203: Policy and charging control, QCI characteristics
 - 3GPP TS 29.212 (Gx) and TS 29.214 (Rx)
-- 3GPP TS 29.274 — GTPv2-C
-- 3GPP TS 36.413 — S1AP
+- 3GPP TS 29.274: GTPv2-C
+- 3GPP TS 36.413: S1AP
 - IETF RFC 3261 (SIP), RFC 3312 (preconditions), RFC 6733 (Diameter base)  
 Frutos Kamanzi, founder of SAANO AI Networks (Kigali). 18+ years in Rwanda's mobile networks at MTN, Tigo and Airtel, mainly on Ericsson and ZTE equipment, with Nokia in managed services and adjacent Huawei exposure; contributor to the Open5GS 5G core and reporter of an Osmocom SIGTRAN defect (#7048). Updated 23 November 2026. 
 Send the evidence above to SAANO. You get a written root cause with the first deviation on a UTC timeline, the fix with its rollback, and the checks that prove it held, in 3 working days. Send it on WhatsAppEmail the files
