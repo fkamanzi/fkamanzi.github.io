@@ -3,19 +3,19 @@
 > SAANO AI Networks (SAANO AI NETWORKS LTD, Kigali, Rwanda; registered 4 November 2026) finds the root cause of telecom network faults end to end: device and SIM, radio, transport, core, IMS and VoLTE, signalling, interconnect and site energy. It builds Isaano, an evidence-locked root-cause engine, and 30+ browser tools. Founder: Frutos Kamanzi, 18+ years in Rwanda's mobile networks (operators MTN, Tigo and Airtel; vendors Ericsson, ZTE, Nokia and Huawei).
 
 ## Field answers
-- [VoLTE call setup failure: how to find the root cause end to end](https://fkamanzi.github.io/telco-portfolio/answers/volte-call-setup-failure-root-cause/): Follow the call along its path and find the first boundary where a request is refused or times out.
-- [EPS fallback failures in 5G SA: where to look first](https://fkamanzi.github.io/telco-portfolio/answers/eps-fallback-failure-5g-sa/): EPS fallback moves a 5G SA phone to LTE when an IMS voice call starts (3GPP TS 23.502, clause 4.13.6.1).
-- [5G registration rejected: how to read the 5GMM cause and what to check first](https://fkamanzi.github.io/telco-portfolio/answers/5g-registration-reject-5gmm-cause/): The 5GMM cause in the REGISTRATION REJECT message (3GPP TS 24.501) tells you who refused the UE and why.
-- [Rwanda's 3G switch-off on 30 June 2027: a readiness checklist for operators and businesses](https://fkamanzi.github.io/telco-portfolio/answers/rwanda-3g-switch-off-readiness/): MINICT has set the nationwide 3G switch-off for 30 June 2027, with 2G to follow later; the government is working toward December 2028 for 2G.
-- [What evidence a telecom root cause analysis needs, and why each item matters](https://fkamanzi.github.io/telco-portfolio/answers/telecom-rca-evidence-checklist/): A root cause can only be proven from evidence that covers the incident window and a normal baseline.
+- [VoLTE call setup failure: how to find the root cause end to end](https://saano-io.pages.dev/answers/volte-call-setup-failure-root-cause/): Follow the call along its path and find the first boundary where a request is refused or times out.
+- [EPS fallback failures in 5G SA: where to look first](https://saano-io.pages.dev/answers/eps-fallback-failure-5g-sa/): EPS fallback moves a 5G SA phone to LTE when an IMS voice call starts (3GPP TS 23.502, clause 4.13.6.1).
+- [5G registration rejected: how to read the 5GMM cause and what to check first](https://saano-io.pages.dev/answers/5g-registration-reject-5gmm-cause/): The 5GMM cause in the REGISTRATION REJECT message (3GPP TS 24.501) tells you who refused the UE and why.
+- [Rwanda's 3G switch-off on 30 June 2027: a readiness checklist for operators and businesses](https://saano-io.pages.dev/answers/rwanda-3g-switch-off-readiness/): MINICT has set the nationwide 3G switch-off for 30 June 2027, with 2G to follow later; the government is working toward December 2028 for 2G.
+- [What evidence a telecom root cause analysis needs, and why each item matters](https://saano-io.pages.dev/answers/telecom-rca-evidence-checklist/): A root cause can only be proven from evidence that covers the incident window and a normal baseline.
 
 ## Tools
-- [Tool catalogue](https://fkamanzi.github.io/telco-portfolio/tools/): self-serve checks that read one export in the browser; nothing is uploaded
-- [Signalling Cause Decoder](https://fkamanzi.github.io/telco-portfolio/tools/cause-decoder/): SIP, Q.850, Diameter, GTPv2 and 5GMM causes decoded and ranked
-- [3G Switch-off Readiness](https://fkamanzi.github.io/telco-portfolio/tools/sunset-readiness/): VoLTE readiness and 3G-only devices by area
-- [3G Device Census](https://fkamanzi.github.io/telco-portfolio/tools/device-census/): devices that stop working at the switch-off
-- [SIM-Box Finder](https://fkamanzi.github.io/telco-portfolio/tools/sim-box-finder/): bypassed routes and SIM-box lines to bar
-- [Site Energy Baseline](https://fkamanzi.github.io/telco-portfolio/tools/site-energy/): measured energy and emissions baseline per site
+- [Tool catalogue](https://saano-io.pages.dev/tools/): self-serve checks that read one export in the browser; nothing is uploaded
+- [Signalling Cause Decoder](https://saano-io.pages.dev/tools/cause-decoder/): SIP, Q.850, Diameter, GTPv2 and 5GMM causes decoded and ranked
+- [3G Switch-off Readiness](https://saano-io.pages.dev/tools/sunset-readiness/): VoLTE readiness and 3G-only devices by area
+- [3G Device Census](https://saano-io.pages.dev/tools/device-census/): devices that stop working at the switch-off
+- [SIM-Box Finder](https://saano-io.pages.dev/tools/sim-box-finder/): bypassed routes and SIM-box lines to bar
+- [Site Energy Baseline](https://saano-io.pages.dev/tools/site-energy/): measured energy and emissions baseline per site
 
 ## Learn
 - [The Evidence-Locked Telecom RCA Field Guide](https://leanpub.com/telecom-rca-field-guide): the book on Leanpub; join the list for its release
@@ -27,8 +27,8 @@
 - Network energy baseline and MRV, up to 50 sites, 10 working days: RWF 5,000,000 (USD 3,300)
 - 5G hands-on training, 2 days, up to 12 people: RWF 2,000,000 (USD 1,300)
 - Toolkit full version: RWF 300,000 a month (USD 200 outside Rwanda); free 3-day trial code
-- Order: WhatsApp +250 788 312 423 or email; prices on https://fkamanzi.github.io/telco-portfolio/#prices
+- Order: WhatsApp +250 788 312 423 or email; prices on https://saano-io.pages.dev/#prices
 
 ## Company
-- [Home](https://fkamanzi.github.io/telco-portfolio/): services, proof and career
+- [Home](https://saano-io.pages.dev/): services, proof and career
 - Contact: WhatsApp +250 788 312 423 · fkamanzi@gmail.com
