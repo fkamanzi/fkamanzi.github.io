@@ -17,7 +17,7 @@ jobs:
         run: sleep 120
       - name: Notify Bing and the other IndexNow engines
         env:
-          BASE: https://fkamanzi.github.io/telco-portfolio/
+          BASE: https://saano-io.pages.dev/
           KEY: de578b1073ac28475766f57a6ad9f3e8
           BEFORE: ${{ github.event.before }}
           EVENT: ${{ github.event_name }}
@@ -40,7 +40,7 @@ jobs:
           if not urls:
               print('No listed pages changed; nothing to send')
               raise SystemExit(0)
-          body = json.dumps({'host': 'fkamanzi.github.io', 'key': key,
+          body = json.dumps({'host': 'saano-io.pages.dev', 'key': key,
                              'keyLocation': base + key + '.txt', 'urlList': urls}).encode()
           req = urllib.request.Request('https://api.indexnow.org/IndexNow', data=body,
                                        headers={'Content-Type': 'application/json; charset=utf-8'})

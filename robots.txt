@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saano-io.pages.dev/sitemap.xml
