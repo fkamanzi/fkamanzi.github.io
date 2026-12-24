@@ -49,9 +49,9 @@ Drop an export, get the verdict and the money at stake. Each tool reads your fil
 
 ## Need this on your own data?
 
-<a href="mailto:fkamanzi@gmail.com?subject=Root%20cause%20request"><img src="https://raw.githubusercontent.com/fkamanzi/fkamanzi/main/rca.svg" alt="Send the log, get a written root cause in 3 days" width="100%"></a>
+<a href="mailto:saanoainetworks@gmail.com?subject=Root%20cause%20request"><img src="https://raw.githubusercontent.com/fkamanzi/fkamanzi/main/rca.svg" alt="Send the log, get a written root cause in 3 days" width="100%"></a>
 
-Send one trace, alarm export or KPI file to **[fkamanzi@gmail.com](mailto:fkamanzi@gmail.com?subject=Root%20cause%20request)** — scope and fixed price before any work starts.
+Send one trace, alarm export or KPI file to **[saanoainetworks@gmail.com](mailto:saanoainetworks@gmail.com?subject=Root%20cause%20request)** — scope and fixed price before any work starts.
 
 ⭐ **Star this repo** to be notified when a new tool lands.
 
